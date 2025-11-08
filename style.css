@@ -1,0 +1,69 @@
+/* basic layout */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  /* initial background (keeps page visible while overlay fades) */
+  background: linear-gradient(135deg, white, lightgray);
+}
+
+/* wrapper so overlay sits behind content */
+.wrap {
+  position: relative;
+  z-index: 2;
+  padding: 80px 20px;
+  display: inline-block;
+  margin-top: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* color buttons */
+.button {
+  height: 100px;
+  width: 100px;
+  display: inline-block;
+  margin: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid #333;
+  transition: transform 0.15s ease;
+}
+.button:hover {
+  transform: scale(1.05);
+}
+
+/* gradient for each button */
+#gray {
+  background: linear-gradient(135deg, gray, black);
+}
+#purple {
+  background: linear-gradient(135deg, rgb(88, 6, 228), rgb(103, 7, 222));
+}
+#blue {
+  background: linear-gradient(135deg, blue, cyan);
+}
+#yello {
+  background: linear-gradient(
+    135deg,
+    rgb(122, 122, 4),
+    rgba(186, 147, 75, 0.708)
+  );
+}
+#green {
+  background: linear-gradient(135deg, rgb(2, 120, 27), rgb(8, 237, 107));
+}
+/* full-page overlay used for fading */
+.bg-overlay {
+  position: fixed;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  z-index: 1; /* behind .wrap but above body background */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease; /* control fade speed here */
+  will-change: opacity, background;
+}
+.bg-overlay.visible {
+  opacity: 1;
+}
